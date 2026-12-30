@@ -1,0 +1,11 @@
+@UrlShortener_HostAddress = http://localhost:5219
+
+GET {{UrlShortener_HostAddress}}/health
+Accept: application/json
+
+###
+
+GET {{UrlShortener_HostAddress}}/api
+Accept: application/json
+
+###
