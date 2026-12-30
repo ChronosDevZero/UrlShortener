@@ -9,3 +9,22 @@ GET {{UrlShortener_HostAddress}}/api
 Accept: application/json
 
 ###
+
+# @name createLink
+POST {{UrlShortener_HostAddress}}/api/links
+Content-Type: application/json
+
+{
+  "targetUrl": "https://example.com"
+}
+
+###
+
+GET {{UrlShortener_HostAddress}}/api/links/{{createLink.response.body.$.code}}
+Accept: application/json
+
+###
+
+GET {{UrlShortener_HostAddress}}/{{createLink.response.body.$.code}}
+
+###
