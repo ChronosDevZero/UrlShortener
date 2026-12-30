@@ -1,6 +1,6 @@
 # UrlShortener
 
-Portfolio **URL shortener** API — create short codes and **redirect** to long URLs. Roadmap: caching and rate limiting in a later arc (`url-shortener`).
+Portfolio **URL shortener** API — create short codes and **redirect** to long URLs with **rate limiting** and short **redirect caching** (`url-shortener`).
 
 ## Stack
 
@@ -55,9 +55,13 @@ dotnet test UrlShortener.slnx
 |--------|------|-------------|
 | `GET` | `/health` | Liveness |
 | `GET` | `/api` | Assembly name and version |
-| `POST` | `/api/links` | Create short link (`targetUrl` must be valid URL) → `201` |
+| `POST` | `/api/links` | Create short link (`targetUrl` must be valid URL) → `201`; rate limited |
 | `GET` | `/api/links/{code}` | Link metadata (JSON) |
-| `GET` | `/{code}` | **302 redirect** to stored URL; `404` if unknown |
+| `GET` | `/{code}` | **302 redirect** to stored URL; `404` if unknown; cached + rate limited |
+
+### Rate limiting and cache (config)
+
+`appsettings.json` sections **`RateLimiting`** (fixed window per minute) and **`RedirectCache`** (`DurationSeconds` for successful redirects). See `cursor/architecture/rate-limit-and-cache.md`.
 
 ## Migrations
 

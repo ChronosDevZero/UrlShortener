@@ -10,7 +10,7 @@ public class CustomWebApplicationFactory : WebApplicationFactory<Program>
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
-        builder.UseEnvironment("Development");
+        builder.UseEnvironment("Development"); // overridden by derived factories when needed
 
         builder.ConfigureAppConfiguration((_, config) =>
         {

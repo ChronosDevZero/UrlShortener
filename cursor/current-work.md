@@ -8,13 +8,13 @@
 
 ## Active arc
 
-_None_ — last completed: **[Short links and redirect](arcs/short-links-and-redirect.md)** (2026-12-30)
+_None_ — last completed: **[Rate limit and cache](arcs/rate-limit-and-cache.md)** (2026-12-30)
 
 ---
 
 ## Active task
 
-_None_ — **next:** arc 3 candidate — rate limiting + caching (roadmap)
+_None_ — UrlShortener roadmap arcs done; optional: polish, commit, hub **finished** when ready.
 
 ---
 

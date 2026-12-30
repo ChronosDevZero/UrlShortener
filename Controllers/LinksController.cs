@@ -1,4 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
+using UrlShortener.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 using UrlShortener.Contracts.Links;
 using UrlShortener.Data;
@@ -19,6 +21,7 @@ public class LinksController(
     };
 
     [HttpPost]
+    [EnableRateLimiting(RateLimitingPolicies.CreateLink)]
     public async Task<ActionResult<ShortLinkResponse>> Create(
         [FromBody] CreateShortLinkRequest request,
         CancellationToken cancellationToken)

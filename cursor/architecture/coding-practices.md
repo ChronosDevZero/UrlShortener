@@ -25,7 +25,7 @@ Explain the trade-off briefly. If the user insists, follow their direction and n
 
 - **Current:** single Web API project.
 - Prefer ASP.NET Core, EF Core, and BCL before custom frameworks.
-- Redis / rate limiting packages only when an arc task requires them.
+- Prefer built-in **rate limiting** and **response caching** before Redis unless an arc requires distributed cache.
 
 ---
 
