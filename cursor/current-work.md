@@ -14,7 +14,7 @@ _None_ — last completed: **[Rate limit and cache](arcs/rate-limit-and-cache.md
 
 ## Active task
 
-_None_ — UrlShortener roadmap arcs done; optional: polish, commit, hub **finished** when ready.
+_None_ — portfolio piece **finished** on hub (2026-12-30). Push inner repo if not already on remote.
 
 ---
 

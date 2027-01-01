@@ -23,5 +23,5 @@
 
 ## Links
 
-- Hub roadmap card (portfolio workspace): `cursor/projects/backlog/url-shortener.md`
+- Hub roadmap card (portfolio workspace): `cursor/projects/finished/url-shortener.md` (slug `url-shortener`)
 - Parent folder `projects/UrlShortener/` is an optional hub wrapper only (no git).

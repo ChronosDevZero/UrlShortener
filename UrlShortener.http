@@ -25,6 +25,7 @@ Accept: application/json
 
 ###
 
+# No Accept header — expect 302 Location (redirect). Repeat within cache TTL may skip DB load.
 GET {{UrlShortener_HostAddress}}/{{createLink.response.body.$.code}}
 
 ###

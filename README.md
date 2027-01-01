@@ -1,6 +1,15 @@
 # UrlShortener
 
-Portfolio **URL shortener** API — create short codes and **redirect** to long URLs with **rate limiting** and short **redirect caching** (`url-shortener`).
+Portfolio **URL shortener** API — create short codes and **redirect** to long URLs. Includes **fixed-window rate limiting** on create/redirect and **response caching** on successful redirects.
+
+**Hub roadmap slug:** `url-shortener`
+
+## What it demonstrates
+
+- ASP.NET Core routing (`/api/...` + root `GET /{code}` redirect)
+- EF Core + SQLite, migrations, integration tests with temp DB
+- Named routes (`CreatedAtRoute`) and API **Contracts** vs persistence **Models**
+- Built-in **rate limiting** (429) and **response caching** (config-driven)
 
 ## Stack
 
@@ -49,6 +58,8 @@ OpenAPI (Development): `GET http://localhost:5219/openapi/v1.json`
 dotnet test UrlShortener.slnx
 ```
 
+**8** integration tests (health, API info, links, redirect, rate limit, cache headers).
+
 ## HTTP API
 
 | Method | Path | Description |
@@ -59,9 +70,23 @@ dotnet test UrlShortener.slnx
 | `GET` | `/api/links/{code}` | Link metadata (JSON) |
 | `GET` | `/{code}` | **302 redirect** to stored URL; `404` if unknown; cached + rate limited |
 
-### Rate limiting and cache (config)
+Over limit → **429 Too Many Requests** (`/health` and `/api` are not rate limited).
 
-`appsettings.json` sections **`RateLimiting`** (fixed window per minute) and **`RedirectCache`** (`DurationSeconds` for successful redirects). See `cursor/architecture/rate-limit-and-cache.md`.
+## Configuration
+
+`appsettings.json`:
+
+```json
+"RateLimiting": {
+  "CreateLink": { "PermitLimit": 30, "WindowSeconds": 60 },
+  "Redirect": { "PermitLimit": 300, "WindowSeconds": 60 }
+},
+"RedirectCache": {
+  "DurationSeconds": 60
+}
+```
+
+More detail: `cursor/architecture/rate-limit-and-cache.md` and `cursor/architecture/short-links-data.md`.
 
 ## Migrations
 

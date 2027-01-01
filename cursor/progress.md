@@ -8,3 +8,4 @@
 | 2026-12-30 | **Arc completed:** API foundation — health, `/api`, 2 tests |
 | 2026-12-30 | **Arc completed:** Short links and redirect — EF, POST/redirect, 6 tests |
 | 2026-12-30 | **Arc completed:** Rate limit and cache — policies, redirect cache, 8 tests |
+| 2026-12-30 | **Portfolio piece complete** on hub — README, 8 tests, 3-arc commit history |
