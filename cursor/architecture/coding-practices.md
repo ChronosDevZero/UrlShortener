@@ -1,6 +1,6 @@
 # Coding practices
 
-**Last updated:** 2026-12-30
+**Last updated:** 2027-01-01
 
 Project-wide rules for **UrlShortener**. Hub rule **`csharp-dotnet-dev.mdc`** applies when the portfolio workspace is open.
 
@@ -18,6 +18,18 @@ Explain the trade-off briefly. If the user insists, follow their direction and n
 - Nullable reference types **on**; fix nullability on touched code.
 - `async`/`await` for I/O; `CancellationToken` on public async APIs where appropriate.
 - Controllers and/or minimal endpoints — stay consistent within a feature area.
+
+### Type member order (`class` / `struct`)
+
+Within a type, order members as:
+
+1. **Constants** and **static readonly** fields  
+2. **Instance fields** (e.g. `private readonly`)  
+3. **Properties**  
+4. **Constructors** (explicit body, or **primary constructor** on the type declaration)  
+5. **Methods** (instance and static)
+
+After a **primary constructor**, static fields/constants may appear at the start of the class body before methods (see `LinksController`). Do **not** place an explicit constructor **above** properties when both exist. **Records** and primary-constructor DTOs follow generator/parameter order unless you refactor to a named property block.
 
 ---
 
